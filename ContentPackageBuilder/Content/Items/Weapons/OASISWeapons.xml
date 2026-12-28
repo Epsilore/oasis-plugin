@@ -43,13 +43,20 @@
       <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.9" setvalue="True" />
       <RequiredItems items="smawammo" type="Contained" msg="ItemMsgAmmoRequired" />
       <RequiredSkill identifier="weapons" level="90" />
-	  <LineDrawer blockedbycharacters="true" range="10000" width="16" color="1,0,0,0.5" StopAtCursor="true" HideWhenNotUsed="true">
+    </RangedWeapon>
+	<Turret launchimpulse="3.5" canbeselected="false" characterusable="false" barrelpos="120,9" firingoffset="0,0" rotationlimits="180,360" fixedfiringpos="128,15"
+            powerconsumption="0" recoildistance="50" reload="4"
+            springstiffnesslowskill="2" springstiffnesshighskill="50" springdampinglowskill="0.5" springdampinghighskill="10" rotationspeedlowskill="6" rotationspeedhighskill="16" maxangleoffset="10" aicurrenttargetprioritymultiplier="1.1"
+            AICurrentTargetPriorityMultiplier="1.1"
+            AIMinAimDistance="500"
+            AIKeepAimingWhenProjectilesActive="true">
+      <LineDrawer blockedbycharacters="true" range="10000" width="16" color="1,0,0,0.5" StopAtCursor="true" HideWhenNotUsed="true">
         <LineSprite texture="%ModDir%/Content/Lights/laser.png" sourcerect="0,0,16,16"/>
         <HitSprite texture="%ModDir%/Content/Lights/laserHit.png" sourcerect="0,0,100,100"/>
         <NotTargetedSound file="%ModDir%/Content/Items/Weapons/Sounds/WEAPONS_swarmLaserNotTargetedLoop.ogg" volume="0.1" />
         <TargetedSound file="%ModDir%/Content/Items/Weapons/Sounds/WEAPONS_swarmLaserTargetedLoop.ogg" volume="0.3" />
       </LineDrawer>
-    </RangedWeapon>
+    </Turret>
     <ItemContainer capacity="1" maxstacksize="1" itempos="-220,36" hideitems="false" containedspritedepth="0.551" containedstateindicatorstyle="bullet">
       <SlotIcon slotindex="0" texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="405,121,67,71" origin="0.5,0.5" />
 	  <Containable items="smawammo" />
@@ -97,7 +104,7 @@
     <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="499,184,167,71" depth="0.55" origin="0.5,0.5" />
     <Body width="38" height="15" density="10.5" gravityscale="0.01" />
     <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
-    <PropelledProjectile characterusable="false" damagedoors="true" spread="0" oscillationfrequency="0.5" maxspeed="10">
+    <PropelledProjectile characterusable="false" damagedoors="true" spread="0" trackingspeed="250" oscillationfrequency="0.5" oscillation="1" acceleration="5" maxspeed="5">
       <Sound file="%ModDir%/Content/Items/Weapons/Sounds/WEAPON_largeTorpedoPropulsionLoop.ogg" range="1000" type="OnActive" loop="true" volume="1"/>
       <Attack structuredamage="20" itemdamage="20" severlimbsprobability="1" penetration="1">
         <Affliction identifier="blunttrauma" strength="5"/>
@@ -105,9 +112,9 @@
       </Attack>
       <!-- make destructible after launch-->
       <StatusEffect type="OnUse" target="This" setvalue="true" Indestructible="false"/>
-      <StatusEffect type="OnUse" target="This" setvalue="true" oscillation="5" acceleration="1"/>
+      <!-- <StatusEffect type="OnUse" target="This" setvalue="true" oscillation="5" acceleration="1"/> -->
       <!-- Start tracking 0.2 second after being fired -->
-      <StatusEffect type="OnUse" target="This" delay="0.2" setvalue="true" trackingspeed="250" oscillation="5" acceleration="12"/>
+      <!-- <StatusEffect type="OnUse" target="This" delay="0.2" setvalue="true" trackingspeed="250" oscillation="5" acceleration="12"/> -->
       <!-- Stop tracking 12.2 seconds after being fired (12 seconds of tracking) -->
       <!-- <StatusEffect type="OnUse" target="This" delay="12.2" setvalue="true" trackingspeed="0" oscillation="0" acceleration="0" ProjectileActive="false" Indestructible="true"/> -->
       <StatusEffect type="OnActive" target="This">

@@ -11,9 +11,4 @@
   <Text file="%ModDir%/Content/Translations/english.xml" />
   <Particles file="%ModDir%/Content/Particles/ParticlePrefabs.xml" />
   <UIStyle file="%ModDir%/Content/UI/style.xml" />
-  <Dependency identifier="OASIS Mod Megapack" names="OASIS Mod Megapack" ids="" SteamAppIds="" isoptional="True" order="Above" />
-  <FileGroup>
-    <Conditional dependencies="OASIS Mod Megapack" operator="Or" />
-    <Item file="%ModDir%/Content/Items/Weapons/OASISWeapons.xml" />
-  </FileGroup>
 </ContentPackage>

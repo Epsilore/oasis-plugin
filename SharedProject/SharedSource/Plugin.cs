@@ -16,7 +16,7 @@ public partial class Plugin : IBarotraumaPlugin
 
         InitProjectSpecific();
 
-        ItemComponentRegistrar.RegisterItemComponent<PropelledMissile>();
+        ItemComponentRegistrar.RegisterAllItemComponents();
     }
 
     public partial void InitProjectSpecific();

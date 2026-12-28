@@ -2,7 +2,7 @@
 using Barotrauma.Items.Components;
 using Barotrauma.Networking;
 
-namespace oasis-plugin;
+namespace oasisplugin;
 
 internal partial class PropelledMissile : Projectile
 {

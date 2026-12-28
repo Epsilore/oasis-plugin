@@ -10,6 +10,7 @@
   <Item file="%ModDir%/Content/Items/SingularityReactor.xml" />
   <Text file="%ModDir%/Content/Translations/english.xml" />
   <UIStyle file="%ModDir%/Content/UI/style.xml" />
+  <Dependency identifier="OASIS Mod Megapack" names="OASIS Mod Megapack" ids="" SteamAppIds="" isoptional="True" order="Below" />
   <FileGroup>
     <Conditional dependencies="OASIS Mod Megapack" operator="Or" />
     <Item file="%ModDir%/Content/Items/Weapons/OASISWeapons.xml" />

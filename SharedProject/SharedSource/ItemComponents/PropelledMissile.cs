@@ -4,7 +4,7 @@ using Barotrauma.Networking;
 using FarseerPhysics.Dynamics;
 using Microsoft.Xna.Framework;
 
-namespace oasis-plugin;
+namespace oasisplugin;
 
 internal partial class PropelledMissile(Item item, ContentXElement element) : Projectile(item, element)
 {
@@ -77,11 +77,11 @@ internal partial class PropelledMissile(Item item, ContentXElement element) : Pr
 
         if (turret != null && (turret.User != null || turret.AutoOperate))
         {
-            if (turret.Item.GetComponent<LineDrawer>() is LineDrawer lineDrawer)
+            if (turret.Item.GetComponent<LineMaker>() is LineMaker LineMaker)
             {
-                lastTrackedPoint = lineDrawer.CurrentTargetPosition;
+                lastTrackedPoint = LineMaker.CurrentTargetPosition;
 #if CLIENT
-                lineDrawer.RegisterBeingUsedForTargeting();
+                LineMaker.RegisterBeingUsedForTargeting();
 #endif
             }
         }

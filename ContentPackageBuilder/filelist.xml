@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPackage name="%ModName%">
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
+  <Item file="%ModDir%/Content/Items/Weapons/CuttingLaserTurret.xml" />
+  <Item file="%ModDir%/Content/Items/Weapons/LargeTorpedoLauncher.xml" />
+  <Item file="%ModDir%/Content/Items/Weapons/SwarmTorpedoTurret.xml" />
+  <Item file="%ModDir%/Content/Items/Weapons/ThalesCannon.xml" />
+  <Item file="%ModDir%/Content/Items/Weapons/Weapons.xml" />
+  <Item file="%ModDir%/Content/Items/OxygenDispenser.xml" />
+  <Item file="%ModDir%/Content/Items/SingularityReactor.xml" />
+  <Text file="%ModDir%/Content/Translations/english.xml" />
 </ContentPackage>

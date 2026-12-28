@@ -2,17 +2,21 @@
 using Barotrauma.Plugins;
 using Microsoft.Xna.Framework;
 
-namespace ExampleMod;
+namespace oasis-plugin;
 
 public partial class Plugin : IBarotraumaPlugin
 {
     public static readonly IDebugConsole DebugConsole = PluginServiceProvider.GetService<IDebugConsole>();
+    public static readonly IItemComponentRegistrar ItemComponentRegistrar =
+        PluginServiceProvider.GetService<IItemComponentRegistrar>();
 
     public void Init()
     {
         DebugConsole.NewMessage("Plugin loaded", Color.Lime);
 
         InitProjectSpecific();
+
+        ItemComponentRegistrar.RegisterItemComponent<PropelledMissile>();
     }
 
     public partial void InitProjectSpecific();

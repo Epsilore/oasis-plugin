@@ -1,0 +1,307 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Override>
+  <Item name="" identifier="scp_smaw" description="An 83mm rocket lanching system that remains a formidable weapon against submarines." category="Equipment" impactsoundtag="impact_metal_heavy" cargocontaineridentifier="explosivecrate" tags="mediumitem,weapon,tier4,explosive,demolitionsexpert" scale="0.35">
+    <PreferredContainer primary="secarmcab" />
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.001" />
+    <Price baseprice="2800" soldeverywhere="false">
+      <Price locationtype="outpost" multiplier="1.5" sold="false" />
+      <Price locationtype="city" multiplier="1.75" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="1" sold="false" />
+      <Price locationtype="mine" multiplier="1.25" sold="false" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="70">
+      <RequiredSkill identifier="weapons" level="80" />
+      <RequiredItem identifier="titaniumaluminiumalloy" amount="3"/>
+      <RequiredItem identifier="scp_explosiveskit" />
+      <RequiredItem identifier="plastic" amount="2"/>
+    </Fabricate>
+    <Deconstruct time="15">
+      <Item identifier="titaniumaluminiumalloy" />
+      <Item identifier="rubber" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon name="smawinv" texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="402,194,66,72" origin="0.5,0.5" />
+    <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="473,0,292,129" depth="0.55" origin="0.5,0.5" />
+    <Body width="140" height="60" density="50" />
+    <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="40,6" aimpos="35,4" handle1="18,-22" handle2="12,-23" holdangle="-35" msg="ItemMsgPickUpSelect" />
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="SMAW Worn" texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" canbehiddenbyotherwearables="false" sourcerect="473,0,292,129" rotation="90" inheritlimbdepth="false" depth="0.6" limb="Torso" scale="0.35" origin="0.45,0.96" />
+    </Wearable>
+    <RangedWeapon reload="4" barrelpos="120,9" spread="1" unskilledspread="5" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="muzzleflash" particleamount="0" velocitymin="0" velocitymax="0" />
+      <Sound file="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Sounds/rpg7.ogg" type="OnUse" range="3000" />
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This">
+        <Explosion range="150.0" force="0.3" shockwave="true" smoke="true" flames="false" flash="true" sparks="false" underwaterbubble="false" applyfireeffects="false" camerashake="15.0" />
+      </StatusEffect>
+      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.9" setvalue="True" />
+      <RequiredItems items="smawammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="90" />
+	  <LineDrawer blockedbycharacters="true" range="10000" width="16" color="1,0,0,0.5" StopAtCursor="true" HideWhenNotUsed="true">
+        <LineSprite texture="%ModDir%/Content/Lights/laser.png" sourcerect="0,0,16,16"/>
+        <HitSprite texture="%ModDir%/Content/Lights/laserHit.png" sourcerect="0,0,100,100"/>
+        <NotTargetedSound file="%ModDir%/Content/Items/Weapons/Sounds/WEAPONS_swarmLaserNotTargetedLoop.ogg" volume="0.1" />
+        <TargetedSound file="%ModDir%/Content/Items/Weapons/Sounds/WEAPONS_swarmLaserTargetedLoop.ogg" volume="0.3" />
+      </LineDrawer>
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" itempos="-220,36" hideitems="false" containedspritedepth="0.551" containedstateindicatorstyle="bullet">
+      <SlotIcon slotindex="0" texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="405,121,67,71" origin="0.5,0.5" />
+	  <Containable items="smawammo" />
+    </ItemContainer>
+    <aitarget sightrange="500" soundrange="500" fadeouttime="3" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- High Explosive Dual Purpose Round -->
+  <Item name="SMAW HEDP Rocket" description="An 83mm HEDP warhead designed to detonate with a small, focused blast that deals heavy damage, capable of breaching heavy doors, submarine hulls, and taking out very heavy targets." maxstacksize="8" maxstacksizecharacterinventory="2" MaxStackSizeHoldableOrWearableInventory="2" identifier="scp_smawrocketcontainer" category="Equipment" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="smallitem,smawammo" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="scp_smaw" minamount="1" maxamount="1" spawnprobability="0.5" />
+    <PreferredContainer primary="secarmcab" />
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.001" />
+    <Price baseprice="500" soldeverywhere="false">
+      <Price locationtype="outpost" multiplier="1.5" sold="false" />
+      <Price locationtype="city" multiplier="1.25" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="0.9" sold="false" />
+      <Price locationtype="mine" multiplier="1.25" sold="false" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="40" amount="1">
+      <RequiredSkill identifier="weapons" level="65" />
+      <RequiredItem identifier="c4block" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="flashpowder" />
+    </Fabricate>
+    <Deconstruct time="15">
+      <Item identifier="flashpowder" mincondition="0.5"/>
+      <Item identifier="c4block" mincondition="0.5"/>
+      <Item identifier="steel" mincondition="0.5"/>
+	  <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon name="smawrockinv" texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="405,121,67,71" origin="0.5,0.5" />
+    <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" depth="0.54" sourcerect="498,138,190,44" origin="0.5,0.5" />
+    <Body width="30" height="40" density="50" />
+    <ItemContainer hideitems="true" capacity="1" drawinventory="false" canbeselected="false" ShowConditionInContainedStateIndicator="true" SpawnWithId="scp_smawprojectile" removecontaineditemsondeconstruct="true" containedstateindicatorstyle="bullet">
+      <Containable items="scp_smawprojectile" />
+      <StatusEffect type="OnUse" target="This" condition="-100" disabledeltatime="true"/>
+    </ItemContainer>
+    <Holdable canBeCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="rocketsmawhedp" identifier="scp_smawprojectile" category="Equipment" interactthroughwalls="true" tags="smallitem,smawammo,scp_smawprojectile,demolitionsexpert" Scale="0.5" impactsoundtag="impact_metal_light" hideinmenus="true">
+    <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="499,184,167,71" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="15" density="10.5" gravityscale="0.01" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+    <PropelledProjectile characterusable="false" damagedoors="true" spread="0" oscillationfrequency="0.5" maxspeed="10">
+      <Sound file="%ModDir%/Content/Items/Weapons/Sounds/WEAPON_largeTorpedoPropulsionLoop.ogg" range="1000" type="OnActive" loop="true" volume="1"/>
+      <Attack structuredamage="20" itemdamage="20" severlimbsprobability="1" penetration="1">
+        <Affliction identifier="blunttrauma" strength="5"/>
+        <Affliction identifier="stun" strength="1" />
+      </Attack>
+      <!-- make destructible after launch-->
+      <StatusEffect type="OnUse" target="This" setvalue="true" Indestructible="false"/>
+      <StatusEffect type="OnUse" target="This" setvalue="true" oscillation="5" acceleration="1"/>
+      <!-- Start tracking 0.2 second after being fired -->
+      <StatusEffect type="OnUse" target="This" delay="0.2" setvalue="true" trackingspeed="250" oscillation="5" acceleration="12"/>
+      <!-- Stop tracking 12.2 seconds after being fired (12 seconds of tracking) -->
+      <!-- <StatusEffect type="OnUse" target="This" delay="12.2" setvalue="true" trackingspeed="0" oscillation="0" acceleration="0" ProjectileActive="false" Indestructible="true"/> -->
+      <StatusEffect type="OnActive" target="This">
+        <Conditional ProjectileActive="true" TargetItemComponent="PropelledProjectile"/>
+        <ParticleEmitter particle="ammotrailwater" copyentityangle="true" anglemin="-5" anglemax="5" particlespersecond="50" velocitymin="-10" velocitymax="-100" scalemin="0.6" scalemax="1.1"/>
+        <ParticleEmitter particle="TorpedoTrail" copyentityangle="true" anglemin="-5" anglemax="5" particlespersecond="50" velocitymin="0" velocitymax="0" scalemin="1.1" scalemax="1.1"/>
+      </StatusEffect>
+      <StatusEffect type="OnImpact" target="This" setvalue="true" condition="0"/>
+      <StatusEffect type="OnBroken" target="This">
+        <ParticleEmitter particle="shrapnel" copyentityangle="true" anglemin="0" anglemax="360" particleamount="10" velocitymin="100" velocitymax="2000" scalemin="0.25" scalemax="0.5"/>
+        <sound file="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Sounds/rocketgrenadebang.ogg" range="3000" />
+        <Explosion range="250.0" ballastfloradamage="110" structuredamage="75" levelwalldamage="500" itemdamage="500" force="10.0" severlimbsprobability="1.0" decal="explosion" decalsize="0.5">
+          <Affliction identifier="bleeding" strength="300" />
+          <Affliction identifier="explosiondamage" strength="150" />
+          <Affliction identifier="stun" strength="3" />
+        </Explosion>
+        <Remove/>
+      </StatusEffect>
+    </PropelledProjectile>
+  </Item>
+  <!-- Piercing -->
+  <Item name="SMAW APHE Rocket" description="An 83mm APHE warhead designed to pierce through a wall or similar obstacles and take out threats behind cover. It has a large range explosion, but it deals less direct damage than the HEDP rounds." identifier="scp_smawrocketcontaineraphe" category="Equipment" maxstacksize="8" maxstacksizecharacterinventory="2" MaxStackSizeHoldableOrWearableInventory="2" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="smallitem,smawammo" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="scp_smaw" minamount="1" maxamount="1" spawnprobability="0.5" />
+    <PreferredContainer primary="secarmcab" />
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.001" />
+    <Price baseprice="500" soldeverywhere="false">
+      <Price locationtype="outpost" multiplier="1.5" sold="false" />
+      <Price locationtype="city" multiplier="1.25" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="0.9" sold="false" />
+      <Price locationtype="mine" multiplier="1.25" sold="false" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="40" amount="1">
+      <RequiredSkill identifier="weapons" level="65" />
+      <RequiredItem identifier="c4block" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="titaniumaluminiumalloy" />
+      <RequiredItem identifier="flashpowder" />
+    </Fabricate>
+    <Deconstruct time="15">
+      <Item identifier="flashpowder" mincondition="0.5"/>
+      <Item identifier="c4block" mincondition="0.5"/>
+      <Item identifier="titaniumaluminiumalloy" mincondition="0.5"/>
+	  <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon name="smawrockinv" texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="405,48,67,71" scale="0.3" origin="0.5,0.5" />
+    <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" depth="0.54" sourcerect="498,271,190,44" origin="0.5,0.5" />
+    <Body width="30" height="40" density="50" />
+    <ItemContainer hideitems="true" capacity="1" drawinventory="false" canbeselected="false" ShowConditionInContainedStateIndicator="true" SpawnWithId="scp_smawprojectileap" removecontaineditemsondeconstruct="true" containedstateindicatorstyle="bullet">
+      <Containable items="scp_smawprojectile" />
+      <StatusEffect type="OnUse" target="This" condition="-100" disabledeltatime="true"/>
+    </ItemContainer>
+    <Holdable canBeCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="rocketsmawap" identifier="scp_smawprojectileap" category="Equipment" interactthroughwalls="true" tags="smallitem,smawammo,scp_smawprojectile,demolitionsexpert" Scale="0.5" impactsoundtag="impact_metal_light" hideinmenus="true">
+    <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="499,184,167,71" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="15" density="30" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+    <Projectile characterusable="false" launchimpulse="35.0" maxtargetstohit="3" sticktocharacters="false">
+      <Attack structuredamage="5">
+        <Affliction identifier="blunttrauma" strength="10" />
+        <Affliction identifier="stun" strength="0.2" />
+      </Attack>
+	  <StatusEffect type="OnImpact" target="This" disabledeltatime="True" condition="-40" />
+      <StatusEffect type="OnBroken" disabledeltatime="true" target="This">
+        <Explosion range="500.0" ballastfloradamage="110" structuredamage="25" levelwalldamage="500" itemdamage="50" force="10.0" severlimbsprobability="1.0" decal="explosion" decalsize="0.5">
+          <Affliction identifier="bleeding" strength="100" />
+          <Affliction identifier="explosiondamage" strength="75" />
+		  <Affliction identifier="lacerations" strength="50" />
+          <Affliction identifier="stun" strength="1.5" />
+        </Explosion>
+        <sound file="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Sounds/rocketgrenadebang.ogg" range="3000" />
+		<Remove />
+      </StatusEffect>
+    </Projectile>
+  </Item>
+  <!-- Incendiary -->
+  <Item name="SMAW Incendiary Rocket" description="An 83mm Incendiary warhead designed to start large fires. Use with caution!" identifier="scp_smawrocketcontainerincen" category="Equipment" maxstacksize="8" maxstacksizecharacterinventory="2" MaxStackSizeHoldableOrWearableInventory="2" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="smallitem,smawammo" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="scp_smaw" minamount="1" maxamount="1" spawnprobability="0.5" />
+    <PreferredContainer primary="secarmcab" />
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.001" />
+    <Price baseprice="500" soldeverywhere="false">
+      <Price locationtype="outpost" multiplier="1.5" sold="false" />
+      <Price locationtype="city" multiplier="1.25" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="0.9" sold="false" />
+      <Price locationtype="mine" multiplier="1.25" sold="false" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="40" amount="1">
+      <RequiredSkill identifier="weapons" level="65" />
+      <RequiredItem identifier="ic4block" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="flashpowder" />
+    </Fabricate>
+    <Deconstruct time="15">
+      <Item identifier="flashpowder" mincondition="0.5"/>
+      <Item identifier="ic4block" mincondition="0.5"/>
+      <Item identifier="steel" mincondition="0.5"/>
+	  <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon name="smawrockinv" texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="332,121,67,71" scale="0.3" origin="0.5,0.5" />
+    <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" depth="0.54" sourcerect="498,320,190,44" origin="0.5,0.5" />
+    <Body width="30" height="40" density="50" />
+    <ItemContainer hideitems="true" capacity="1" drawinventory="false" canbeselected="false" ShowConditionInContainedStateIndicator="true" SpawnWithId="scp_smawprojectileincen" removecontaineditemsondeconstruct="true" containedstateindicatorstyle="bullet">
+      <Containable items="scp_smawprojectile" />
+      <StatusEffect type="OnUse" target="This" condition="-100" disabledeltatime="true"/>
+    </ItemContainer>
+    <Holdable canBeCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="rocketsmawincen" identifier="scp_smawprojectileincen" category="Equipment" interactthroughwalls="true" tags="smallitem,smawammo,scp_smawprojectile,demolitionsexpert" Scale="0.5" impactsoundtag="impact_metal_light" hideinmenus="true">
+    <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="499,184,167,71" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="15" density="30" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+    <Projectile characterusable="false" launchimpulse="25.0" sticktocharacters="false">
+      <Attack structuredamage="5">
+        <Affliction identifier="blunttrauma" strength="5" />
+        <Affliction identifier="stun" strength="0.2" />
+      </Attack>
+      <StatusEffect type="OnImpact" disabledeltatime="true" target="This">
+        <Explosion range="400.0" ballastfloradamage="110" structuredamage="75" levelwalldamage="500" itemdamage="500" force="10.0" severlimbsprobability="0.1" decal="explosion" decalsize="0.5">
+          <Affliction identifier="bleeding" strength="50" />
+          <Affliction identifier="explosiondamage" strength="50" />
+		  <Affliction identifier="burn" strength="50" />
+		  <Affliction identifier="burning" strength="20" />
+          <Affliction identifier="stun" strength="3" />
+        </Explosion>
+		<Fire size="150" />
+        <sound file="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Sounds/rocketgrenadebang.ogg" range="3000" />
+		<Remove />
+      </StatusEffect>
+    </Projectile>
+  </Item>
+  
+  <Item name="SMAW EMP Rocket" description="An 83mm EMP warhead designed to disable electronics and shock biological targets. Use of this warhead inside your own submarine is ill advised." identifier="scp_smawrocketcontaineremp" category="Equipment" maxstacksize="8" maxstacksizecharacterinventory="2" MaxStackSizeHoldableOrWearableInventory="2" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="smallitem,smawammo" Scale="0.35" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="scp_smaw" minamount="1" maxamount="1" spawnprobability="0.5" />
+    <PreferredContainer primary="secarmcab" />
+    <PreferredContainer primary="wrecksecarmcab" minamount="0" maxamount="1" spawnprobability="0.001" />
+    <Price baseprice="500" soldeverywhere="false">
+      <Price locationtype="outpost" multiplier="1.5" sold="false" />
+      <Price locationtype="city" multiplier="1.25" sold="false" />
+      <Price locationtype="research" multiplier="1.25" sold="false" />
+      <Price locationtype="military" multiplier="0.9" sold="false" />
+      <Price locationtype="mine" multiplier="1.25" sold="false" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="40" amount="1">
+      <RequiredSkill identifier="weapons" level="65" />
+      <RequiredItem identifier="empgrenade" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="flashpowder" />
+    </Fabricate>
+    <Deconstruct time="15">
+      <Item identifier="flashpowder" mincondition="0.5"/>
+      <Item identifier="empgrenade" mincondition="0.5"/>
+      <Item identifier="steel" mincondition="0.5"/>
+	  <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon name="smawrockinv" texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="332,48,67,71" scale="0.3" origin="0.5,0.5" />
+    <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" depth="0.54" sourcerect="498,369,190,44" origin="0.5,0.5" />
+    <Body width="30" height="40" density="50" />
+    <ItemContainer hideitems="true" capacity="1" drawinventory="false" canbeselected="false" ShowConditionInContainedStateIndicator="true" SpawnWithId="scp_smawprojectileemp" removecontaineditemsondeconstruct="true" containedstateindicatorstyle="bullet">
+      <Containable items="scp_smawprojectile" />
+      <StatusEffect type="OnUse" target="This" condition="-100" disabledeltatime="true"/>
+    </ItemContainer>
+    <Holdable canBeCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="rocketsmawincen" identifier="scp_smawprojectileemp" category="Equipment" interactthroughwalls="true" tags="smallitem,smawammo,scp_smawprojectile,demolitionsexpert" Scale="0.5" impactsoundtag="impact_metal_light" hideinmenus="true">
+    <Sprite texture="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Weapons/hightierweapons2.png" sourcerect="499,184,167,71" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="15" density="30" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+    <Projectile characterusable="false" launchimpulse="25.0" sticktocharacters="false">
+      <Attack structuredamage="5">
+        <Affliction identifier="blunttrauma" strength="5" />
+        <Affliction identifier="stun" strength="0.2" />
+      </Attack>
+	  <StatusEffect type="OnImpact" disabledeltatime="true" target="This">
+        <sound file="Content/Items/Weapons/Emp.ogg" range="3000" />
+      </StatusEffect>
+      <StatusEffect type="OnImpact" disabledeltatime="true" target="This">
+        <Explosion range="250.0" ballastfloradamage="50" structuredamage="10" levelwalldamage="10" itemdamage="10" force="10.0" severlimbsprobability="0.1" decal="explosion" decalsize="0.5">
+          <Affliction identifier="bleeding" strength="25" />
+          <Affliction identifier="explosiondamage" strength="25" />
+		  <Affliction identifier="burn" strength="50" />
+          <Affliction identifier="stun" strength="10" />
+        </Explosion>
+		<Explosion range="1000.0" empstrength="10" showeffects="False">
+          <Affliction identifier="emp" strength="100" multiplybymaxvitality="true" />
+        </Explosion>
+		<Fire size="300" />
+        <sound file="%ModDir:OASIS Mod Megapack%/Forked Armaments V2/Sounds/rocketgrenadebang.ogg" range="3000" selectionmode="All"/>
+		<Remove />
+      </StatusEffect>
+    </Projectile>
+  </Item>
+  </Override>
+</Items>

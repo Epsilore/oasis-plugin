@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <infotexts language="English" nowhitespace="false" translatedname="English">
 
+  <Override>
+  <entityname.scp_smaw>‖color:gui.yellow‖Shoulder Mounted Assault Weapon [SMAW]‖end‖</entityname.scp_smaw>
+  <entitydescription.scp_smaw>An 83mm rocket lanching system that remains a formidable weapon against submarines. It is unique in that it features a laser that allows its projectiles to home in on targets.</entitydescription.scp_smaw>
+  </Override>
+
 <!-- Descendants -->
 <faction.descendants>The Descendants</faction.descendants>
 <faction.descendants.description>Descending from the brightest of the original colonizers of Europa (as well as some of the original astronauts, kept alive through technological means), the Descendants seek to bring about a prosperous and fair technocratic society by utilizing experts and data to make the decisions which would positively affect the largest quantity of people.</faction.descendants.description>

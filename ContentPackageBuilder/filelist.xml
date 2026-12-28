@@ -9,4 +9,5 @@
   <Item file="%ModDir%/Content/Items/OxygenDispenser.xml" />
   <Item file="%ModDir%/Content/Items/SingularityReactor.xml" />
   <Text file="%ModDir%/Content/Translations/english.xml" />
+  <UIStyle file="%ModDir%/Content/UI/style.xml" />
 </ContentPackage>

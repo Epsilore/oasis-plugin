@@ -2,7 +2,7 @@
 using Barotrauma.Plugins;
 using Microsoft.Xna.Framework;
 
-namespace oasis-plugin;
+namespace oasisplugin;
 
 public partial class Plugin : IBarotraumaPlugin
 {

@@ -4,7 +4,7 @@ using Barotrauma.Networking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace oasis-plugin;
+namespace oasisplugin;
 
 internal partial class PropelledMissile : Projectile, IDrawableComponent
 {
